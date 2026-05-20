@@ -40,7 +40,7 @@ if (typeof window !== "undefined" && !("__ELECTRON__" in window)) {
                 discardExportedTemp: asyncNoop,
                 saveExportedVideo: asyncFalse,
                 writeExportedVideoToPath: asyncFalse,
-                getVideoAudioFallbackPaths: asyncNull,
+                getVideoAudioFallbackPaths: async () => ({ success: true, paths: [], startDelayMsByPath: {} }),
 
                 getSources: asyncEmpty,
                 switchToEditor: asyncNoop,
@@ -67,10 +67,10 @@ if (typeof window !== "undefined" && !("__ELECTRON__" in window)) {
                 onRecordingSessionChanged: noopCleanup,
                 setRecordingState: asyncNoop,
                 setCurrentVideoPath: asyncNoop,
-                getCurrentVideoPath: asyncFalse,
+                getCurrentVideoPath: async () => ({ success: true, path: "file:///demo.webm" }),
                 setHasUnsavedChanges: asyncNoop,
 
-                getCursorTelemetry: asyncNull,
+                getCursorTelemetry: asyncFalse,
                 hideOsCursor: asyncNoop,
 
                 listProjectFiles: async () => ({ success: false, entries: [], error: "Not available in browser" }),
@@ -90,7 +90,7 @@ if (typeof window !== "undefined" && !("__ELECTRON__" in window)) {
                 chooseRecordingsDirectory: asyncNull,
                 deleteRecordingFile: asyncFalse,
 
-                getLocalMediaUrl: asyncNull,
+                getLocalMediaUrl: async (path: string) => ({ success: true, url: path.startsWith("/") ? path : `/${path}` }),
                 openAudioFilePicker: asyncNull,
                 openVideoFilePicker: asyncNull,
 
